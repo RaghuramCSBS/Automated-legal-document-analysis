@@ -1,0 +1,64 @@
+#import text from PDF
+doc = fitz.open("/content/drive/MyDrive/LAWS/BNS.pdf")
+text = ""
+for page_num in range(len(doc)):
+page = doc.load_page(page_num)
+text += page.get_text()
+
+doc = fitz.open("/content/drive/MyDrive/LAWS/BNSS.pdf")
+for page_num in range(len(doc)):
+page = doc.load_page(page_num)
+text += page.get_text()
+
+
+# Create the word cloud object
+wordcloud = WordCloud(width=800, height=400, background_color='white').generate(text)
+
+# Display the word cloud using matplotlib
+plt.figure(figsize=(25, 15))
+plt.imshow(wordcloud, interpolation='bilinear')
+plt.axis('off') # Turn off the axis
+plt.show()
+
+#pre-Processing
+#remove stopwords
+nltk.download('stopwords')
+nltk.download('punkt')
+stop_words = set(stopwords.words('english'))
+nlp = spacy.load('en_core_web_sm')
+
+
+ def preprocess_text(text):
+ text = text.lower()
+
+ # Remove punctuation and special characters
+ text = re.sub(r'[!@#$^&*_;]', '', text)
+ # Increase the max length for spaCy
+ nlp.max_length = len(text) + 100 # Add a buffer for safety
+
+ return text
+
+
+#Text spliting
+
+text_splitter = RecursiveCharacterTextSplitter(
+chunk_size=7000, chunk_overlap=50,separators=['____________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________','\n\n', '\n', ' ', ''], add_start_index=True
+)
+all_splits = text_splitter.create_documents([text])
+
+
+
+#embedding model
+hf_embeddings = HuggingFaceEmbeddings(
+model_name="sentence-transformers/all-mpnet-base-v2", #Max Input Length: Typically around 512 tokens,Embedding Dimension: 768 dimensions.
+
+model_kwargs={'device': 'cpu'},
+encode_kwargs={'normalize_embeddings': True}
+)
+
+
+#send text embbedings to pinecone serverless cloud
+ os.environ["PINECONE_API_KEY"] = userdata.get('Pinecone')
+ index = LangchainPinecone.from_documents(
+ all_splits, hf_embeddings, index_name="law",
+)

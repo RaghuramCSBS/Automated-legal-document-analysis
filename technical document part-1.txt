@@ -1,0 +1,175 @@
+LLM models:
+
+Gemini 2.5 Pro | Open Source | not been disclosed (API)
+LLaMA 3.1 | Open Source | 70B 
+Gemma 2 | Open Source | 9B 
+Gemini-1.5-flash  | Open Source | not been disclosed
+Mistral 7B | Open Source | 7B 
+
+
+Langchain :
+Levels Of Text Splitting
+
+Level 1: Character Splitting - Simple static character chunks of data
+Level 2: Recursive Character Text Splitting - Recursive chunking based on a list of separators
+Level 3: Document Specific Splitting - Various chunking methods for different document types (PDF, Python, Markdown)
+Level 4: Semantic Splitting - Embedding walk based chunking
+Level 5: Agentic Splitting - Experimental method of splitting text with an agent-like system. Good for if you believe that token cost will trend to $0.00
+
+Embbeding models:
+
+1. GTE-Base (Graft Default)
+Model Name: gte-base
+Description: A good general model for similarity search or downstream enrichments
+Use for: General text blobs
+Limitations: Text longer than 512 tokens will be truncated
+Source: thenlper/gte-base · Hugging Face
+Trained on: (refer to the paper for details)
+Paper: Towards General Text Embeddings with Multi-stage Contrastive Learning
+Embedding Dimension: 768
+Model Size: 219 MB
+2. GTE-Large
+Model Name: gte-large
+Description: A higher quality general model for similarity search or downstream enrichments
+Use for: General text blobs
+Limitations: Text longer than 512 tokens will be truncated
+Source: thenlper/gte-large · Hugging Face
+Trained on: (refer to the paper for details)
+Paper: Towards General Text Embeddings with Multi-stage Contrastive Learning
+Embedding Dimension: 1024
+Model Size: 670 MB
+3. GTE-Small
+Model Name: gte-small
+Description: A good general model and faster for similarity search or downstream enrichments
+Use for: General text blobs
+Limitations: Text longer than 512 tokens will be truncated
+Source: thenlper/gte-small · Hugging Face
+Trained on: (refer to the paper for details)
+Paper: Towards General Text Embeddings with Multi-stage Contrastive Learning
+Embedding Dimension: 384
+Model Size: 67 MB
+4. E5-Small
+Model Name: e5-small-v2
+Description: A good small and fast general model for similarity search or downstream enrichments
+Use for: General text blobs
+Limitations: Text longer than 512 tokens will be truncated
+Source: intfloat/e5-small-v2 · Hugging Face
+Trained on: CCPairs (details) (A colossal, cleaned version of Common Crawl's web crawl corpus. Based on Common Crawl dataset.)
+‍Paper: Text Embeddings by Weakly-SupervisedContrastive Pre-training
+Embedding Dimension: 384
+Model Size: 128 MB
+5. MultiLingual
+Model Name: sentence-transformers/paraphrase-multilingual-mpnet-base-v2
+Description: A good general model to deal with multilingual datasets
+Use for: General text blobs
+Limitations: Text longer than 512 tokens will be truncated
+Source: sentence-transformers/paraphrase-multilingual-mpnet-base-v2 · Hugging Face
+Trained on: Paraphrase Data (details)
+Paper: Making Monolingual Sentence Embeddings Multilingual usingKnowledge Distillation
+Embedding Dimension: 768
+Model Size: 1.04 GB
+6. RoBERTa (2022)
+Model Name: olm/olm-roberta-base-dec-2022
+Description: A RoBERTa model train on data up to december 2022, for users who are familiar with BERT model family and want to use it in Graft
+Use for: General text blobs
+Limitations: Text longer than 512 tokens will be truncated
+Source: olm/olm-roberta-base-dec-2022 · Hugging Face
+Trained on: A cleaned December 2022 snapshot of Common Crawl and Wikipedia. (details)
+Paper: RoBERTa: A Robustly Optimized BERT Pretraining Approach
+Embedding Dimension: 768
+Model Size: 476 MB
+7. MPNet V2
+Model Name: sentence-transformers/all-mpnet-base-v2
+Description: Mpnet model with Siamese architecture trained for text similarity
+Use for: Similarity search for text
+Limitations: Text longer than 512 tokens will be truncated
+Source: all-mpnet-base-v2 · Hugging Face
+Trained on: concatenation from multiple datasets to fine-tune model. The total number of sentence pairs is above 1 billion sentences.
+Paper: Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks
+Embedding Dimension: 768
+Model Size: 420 MB
+8. Scibert Science-Vocabulary Uncased
+Description: A BERT model pretrained on scientific text with a specific science focused vocabulary.
+Use for: Scientific text blobs
+Limitations: Text longer than 512 tokens will be truncated
+Model Name: allenai/scibert_scivocab_uncased
+Source: allenai/scibert_scivocab_uncased · Hugging Face
+Trained on: Semantic Scholar - 1.14M scientific papers
+Paper: SCIBERT: A Pretrained Language Model for Scientific Text
+Embedding Dimension: 768
+Model Size: 442 MB
+9. Longformer Base 4096
+Description: A transformer model for long text, based on RoBERTa
+Use for: Text up to 4096 tokens
+Limitations: text longer than 4096 tokens will be truncated
+Model Name: allenai/longformer-base-4096
+Source: allenai/longformer-base-4096 · Hugging Face
+Trained on: English Wikipedia and “BookCorpus”
+Paper: Longformer: The Long-Document Transformer
+Embedding Dimension: 768
+Model Size: 597 MB
+10. Distilbert Base Uncased
+Model Name: distilbert-base-uncased
+Description: Relatively fast and small model, with near performance to BERT
+Use for: General text blobs
+Limitations: Text longer than 512 tokens will be truncated
+Source: distilbert-base-uncased · Hugging Face
+Trained on: English Wikipedia and “BookCorpus”
+Paper: DistilBERT, a distilled version of BERT: smaller, faster, cheaper and lighter
+Embedding Dimension: 768
+Model Size: 268 MB
+11. Bert Base Uncased
+Model Name: bert-base-uncased
+Description: The BERT - Language model trained on english text via masked language modeling and next sentence prediction.
+Use for: General text blobs
+Limitations: Text longer than 512 tokens will be truncated
+Source: bert-base-uncased · Hugging Face
+Trained on: English Wikipedia and “BookCorpus”
+Paper: BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding
+Embedding Dimension: 768
+Model Size: 440 MB
+12. MultiLingual BERT
+‍Description: A multilingual version of BERT trained on 102 languages‍
+Use for: Scenarios where text of various languages exist‍
+Limitations: 512 max sequence length‍
+Model Name: bert-base-multilingual-cased‍
+Source: bert-base-multilingual-cased · Hugging Face
+Trained on: Wikipedia
+Paper: BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding
+Embedding Dimension: 768
+Model Size: 714MB
+13. E5-Base
+‍Model Name: e5-base‍
+Description: A good general model for similarity search or downstream enrichments‍
+Use for: General text blobs‍
+Limitations: Text longer than 512 tokens will be truncated‍
+Source: intfloat/e5-base · Hugging Face‍
+Trained on: CCPairs (details) (A colossal, cleaned version of Common Crawl's web crawl corpus. Based on Common Crawl dataset.)‍
+Paper: Text Embeddings by Weakly-SupervisedContrastive Pre-training‍
+Embedding Dimension: 768‍
+Model Size: 418 MB
+14. LED 16K
+‍Description: A transformer model for very long text, based on BART‍
+Use for: Text up to 16384 tokens‍
+Limitations: Compressing 16Kish words into 768 dimensions will surely be lossy‍
+Model Name: allenai/led-base-16384‍
+Source: allenai/led-base-16384 · Hugging Face ‍
+Trained on: English Wikipedia and “BookCorpus”‍
+Paper: Longformer: The Long-Document Transformer‍
+Embedding Dimension: 768‍
+Model Size: 648 MB
+15. voyage-lite-02-instruct
+‍Description: Instruction-tuned model from first-generation of the Voyage family‍
+Use for: Instruction-tuned for classification, clustering, and sentence textual similarity tasks, which are the only recommended use cases.‍
+Limitations: Smallest text embedding model from second-generation of Voyage family‍
+Model Name: voyage-lite-02-instruct‍
+Source: Embeddings Docs - Voyage‍
+Trained on: N/A‍
+Paper: N/A‍
+Embedding Dimension: 1024
+Model Size: 1220 MB
+
+Prompt template:
+
+prompt=ChatPromptTemplate.from_messages([('system','you are layer in india you provide informations to client about punishment crime according to indain law and remember The Indian Penal Code (IPC) was replaced by the Bharatiya Nyaya Sanhita (BNS) on July 1, 2024. The BNSS is one that replaced the colonial-era IPC, the Code of Criminal Procedure (CrPC) and client provide all section in BNS and BNSS related to his crime you summarize it'),
+('human','{query1}, answer the above question using following sections related to crime from BNS and BNSS {matching}')])

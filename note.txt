@@ -1,0 +1,10 @@
+1)use python version - 3.11.9
+2).env file contains all api keys
+3)venv is virtual environment where all req libraries are installed with specific versions, if not available in project folder create one using given python version and reqirement.txt
+3)reqirement.txt file have all req libraries with specific versions
+
+
+
+
+Important:
+code run on 30-09-2025 only after changing gemini model from gemini-1.5-pro to gemini-2.5-pro and using python version-3.11.9.
